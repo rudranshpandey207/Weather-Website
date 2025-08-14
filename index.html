@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .nav {
+        background: #1bd449;
+        display: flex;
+        padding: 15px;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .nav ul {
+        display: flex;
+        list-style: none;
+        gap: 20px;
+      }
+      .nav ul li {
+        color: white;
+        cursor: pointer;
+        font-weight: bold;
+      }
+      .nav input {
+        padding: 8px;
+        border: none;
+        border-radius: 5px;
+        outline: none;
+      }
+      .nav button {
+        padding: 8px 12px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        background-color: #2e4bcc;
+        color: white;
+        font-weight: bold;
+      }
+      .nav button:hover {
+        background-color: blueviolet;
+      }
+      .card {
+        background-color: white;
+        border-radius: 10px;
+        padding: 15px;
+        margin: 20px auto;
+        width: 300px;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+      }
+      .history{
+        background-color: white;
+        border-radius: 10px;
+        padding: 15px;
+        margin: 20px auto;
+        width: 300px;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      #card {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      #his{
+        display: block;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="nav">
+      <ul>
+        <li>Home</li>
+        <li>History</li>
+      </ul>
+      <div>
+        <input id="cityname" type="text" placeholder="type city name.." />
+        <button id="srchbtn">Get Weather</button>
+      </div>
+    </div>
+    <div class="card" id="data"></div>
+    <div class="history" id="his"></div>
+    <script src="script.js"></script>
+  </body>
+</html>

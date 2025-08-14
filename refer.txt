@@ -1,0 +1,208 @@
+### **📌 Project Statement: Weather App 🌤️**  
+
+**Objective:** Build a web app where users can enter a city name and get live weather updates using an API.  
+
+---
+
+### **🛠 Features to Implement:**  
+✅ **Search for Weather by City Name**  
+   - Input field for entering a city.  
+   - "Get Weather" button to fetch data.  
+
+✅ **Display Weather Information**  
+   - City name & country  
+   - Temperature (°C)  
+   - Weather condition (Cloudy, Sunny, etc.)  
+   - Humidity & Wind Speed  
+   - Weather icon  
+
+✅ **Use `async/await` for API calls**  
+   - Fetch data from OpenWeatherMap API.  
+   - Handle errors (e.g., invalid city name).  
+
+✅ **Show a "Loading..." Message Before API Response**  
+
+✅ **Basic Styling (CSS)**  
+   - Simple and clean UI.  
+
+---
+
+### **🔹 Bonus Features (Optional)**  
+🔹 **Detect User's Location** and show weather automatically.  
+🔹 **5-day weather forecast** (requires different API endpoint).  
+🔹 **Dark Mode Toggle** for better UI.  
+
+---
+
+### **⏳ Time Breakdown (How Much Time to Spend?)**  
+⏱️ **Total: 3-4 hours**  
+1️⃣ **30 min - 1 Hour:** Basic UI (HTML & CSS)  
+2️⃣ **1 Hour:** Fetching API & displaying data  
+3️⃣ **30 min:** Adding error handling & styling improvements  
+4️⃣ **30 min (Optional):** Adding extra features  
+
+---
+
+### **🔗 API Details (For Reference)**  
+📌 **API Endpoint:**  
+```bash
+https://api.openweathermap.org/data/2.5/weather?q={city}&appid={API_KEY}&units=metric
+```
+📌 **Sign up for a free API key:** [OpenWeatherMap](https://home.openweathermap.org/users/sign_up)  
+
+---
+
+🔥 **Keep this as your reference while coding.** Let me know if you need hints at any point! 
+
+
+
+
+
+
+
+dewpoint_c
+: 
+4.7
+dewpoint_f
+: 
+40.5
+feelslike_c
+: 
+5.8
+feelslike_f
+: 
+42.4
+gust_kph
+: 
+19.3
+gust_mph
+: 
+12
+heatindex_c
+: 
+5.9
+heatindex_f
+: 
+42.6
+humidity
+: 
+76
+is_day
+: 
+0
+last_updated
+: 
+"2025-03-01 00:15"
+last_updated_epoch
+: 
+1740777300
+precip_in
+: 
+0
+precip_mm
+: 
+0
+pressure_in
+: 
+30.21
+pressure_mb
+: 
+1023
+temp_c
+: 
+8
+temp_f
+: 
+46.4
+uv
+: 
+0
+vis_km
+: 
+10
+vis_miles
+: 
+6
+wind_degree
+: 
+46
+wind_dir
+: 
+"NE"
+wind_kph
+: 
+12.6
+wind_mph
+: 
+7.8
+windchill_c
+: 
+3.2
+windchill_f
+: 
+37.8
+location
+: 
+country
+: 
+"Turkey"
+lat
+: 
+41.0186
+localtime
+: 
+"2025-03-01 00:15"
+localtime_epoch
+: 
+1740777309
+lon
+: 
+28.9647
+name
+: 
+"Istanbul"
+region
+: 
+"Istanbul"
+tz_id
+: 
+"Europe/Istanbul"
+
+
+
+
+async function getData(value) {
+  try {
+    let response = await fetch(
+      `https://api.weatherapi.com/v1/current.json?key=4f1387a618bf4df6bcf181504252802&q=${value}`
+    );
+    let data = await response.json();
+    console.log(data);
+    let weatherhtml=`<div id="card"><h2>${data.location.name}</h2><img src="https:${data.current.condition.icon}" alt="Weather Icon"></div><h3>${data.location.country}</h3>
+        <p>Temperature: ${data.current.temp_c}°C  ${data.current.temp_f}F</p>
+        <p>Feels Like: ${data.current.feelslike_c}°C  ${data.current.feelslike_f}F </p>
+        <h4>Humidity: ${data.current.humidity}%</h4>
+`;
+      document.getElementById(
+          "data"
+      ).innerHTML = weatherhtml;
+      document.getElementById("data").style.backgroundColor = getRandomColor();
+
+      hist(value,weatherhtml);
+  } catch (error) {
+    console.log("Error: ", error);
+  }
+}
+
+
+
+function hist(value, weatherhtml) {
+    if (value) {
+        history.unshift(weatherhtml);
+        if (history.length > 3) {
+            history.pop();//remove oldest
+        }
+        let e = document.getElementById("his");
+        e.innerHTML = history.join("");
+    }
+}
